@@ -1,5 +1,6 @@
-
 import React from "react";
+import Footer from "./Footer";
+import Nav from "./Nav";
 import {
   HeartHandshake,
   Construction,
@@ -45,28 +46,29 @@ const features = [
 
 export default function About() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+
+    <main className="min-h-screen bg-yellow-240 text-white-800">
+      <Nav/>
+      <section className="relative overflow-hidden bg-gradient-to-br from-white-300 via-white-900 to-white-300">
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:px-10 md:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-medium text-emerald-300">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500 bg-yellow-400/10 px-4 py-2 text-sm font-medium text-blue-900">
               <HeartHandshake size={18} />
               Together for a better tomorrow
             </div>
 
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-black sm:text-5xl lg:text-6xl">
               Your Voice.
-              <span className="block text-emerald-400">
+              <span className="block text-blue-900">
                 Your City.
               </span>
               Our Future.
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-900 md:text-lg">
               Every pothole, broken streetlight, and overflowing
               dustbin matters. Civic Pulse gives people a simple
               way to raise local concerns and take a step toward
@@ -75,13 +77,13 @@ export default function About() {
 
             <a
               href="/report"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:-translate-y-1 hover:bg-emerald-400"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-500 px-6 py-3.5 font-semibold text-white shadow-lg shadow-emerald-900/30 transition hover:-translate-y-1 hover:bg-emerald-400"
             >
               Report a Problem
               <ArrowRight size={19} />
             </a>
 
-            <p className="mt-4 text-sm text-slate-400">
+            <p className="mt-5 text-sm text-black-600">
               Real change begins when someone speaks up.
             </p>
           </div>
@@ -96,16 +98,16 @@ export default function About() {
                 className="h-72 w-full rounded-2xl object-cover sm:h-96"
               />
 
-              <div className="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/20 bg-slate-950/80 p-5 backdrop-blur-md">
+              <div className="absolute bottom-7 left-7 right-7 rounded-2xl border border-white bg-white-900 p-5 backdrop-blur-md">
                 <div className="flex items-center gap-3">
                   <div className="rounded-xl bg-emerald-400/20 p-3 text-emerald-400">
                     <HeartHandshake size={25} />
                   </div>
                   <div>
-                    <h3 className="font-bold text-white">
+                    <h3 className="font-bold text-black">
                       A community that cares
                     </h3>
-                    <p className="mt-1 text-sm text-slate-300">
+                    <p className="mt-1 text-sm text-blue-300">
                       Every concern deserves attention.
                     </p>
                   </div>
@@ -119,7 +121,7 @@ export default function About() {
       {/* Who We Are */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-600">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
             Who We Are
           </span>
 
@@ -180,7 +182,7 @@ export default function About() {
       {/* Features */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-600">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
             What We Do
           </span>
 
@@ -202,7 +204,7 @@ export default function About() {
             return (
               <article
                 key={feature.title}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-emerald-200 hover:shadow-xl"
+                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl"
               >
                 <div
                   className={`mb-6 inline-flex rounded-xl p-3 ${feature.color}`}
@@ -226,18 +228,18 @@ export default function About() {
       </section>
 
       {/* Our Values */}
-      <section className="bg-slate-900 py-20 text-white">
+      <section className="bg-gray-100 py-20 text-white">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2 md:px-10">
           <div>
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-400">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-500">
               What We Believe
             </span>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">
+            <h2 className="mt-4 text-black font-bold leading-tight sm:text-4xl">
               Better communities start with people who care.
             </h2>
 
-            <p className="mt-5 leading-8 text-slate-300">
+            <p className="mt-5 leading-8 text-black font-bold">
               Technology alone cannot solve every civic problem.
               But it can make communication easier and help people
               participate. Every useful report can be a step toward
@@ -262,7 +264,7 @@ export default function About() {
             ].map((value) => (
               <div
                 key={value.title}
-                className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-5"
+                className="flex text-black gap-4 rounded-2xl border border-white/10 bg-white/5 p-5"
               >
                 <div className="h-fit rounded-lg bg-emerald-400/15 p-2 text-emerald-400">
                   <ShieldCheck size={23} />
@@ -270,7 +272,7 @@ export default function About() {
 
                 <div>
                   <h3 className="font-bold">{value.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">
+                  <p className="mt-2 text-sm leading-6 text-green-600">
                     {value.text}
                   </p>
                 </div>
@@ -280,37 +282,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* Call To Action */}
-      <section className="px-6 py-20 md:px-10 md:py-24">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-12 text-center shadow-xl sm:px-12 sm:py-16">
-          <HandHeart
-            size={46}
-            className="mx-auto text-white"
-          />
-
-          <h2 className="mt-6 text-3xl font-extrabold text-white sm:text-4xl">
-            Your city needs your voice.
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-emerald-50">
-            Notice a problem? Do not ignore it. Take the first step
-            toward a better neighborhood by reporting the issue and
-            encouraging others to care.
-          </p>
-
-          <a
-            href="/report"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 font-bold text-emerald-700 transition hover:-translate-y-1 hover:bg-emerald-50"
-          >
-            Get Started
-            <ArrowRight size={19} />
-          </a>
-
-          <p className="mt-6 text-sm text-emerald-100">
-            Civic Pulse — Every voice matters. Every issue counts.
-          </p>
-        </div>
-      </section>
+       
+      <Footer/>
     </main>
   );
 }

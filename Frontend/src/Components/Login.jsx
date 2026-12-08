@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
- import Profile from "./Profile";
+import Profile from "./Profile";
+import Footer from "./Footer";
 import { Link } from "react-router-dom";
 
 function Login() {
@@ -86,6 +87,7 @@ function Login() {
   }
 
   return (
+    <>
     <div className="min-h-screen flex items-center justify-center bg-slate-650 px-4 py-10">
 
       {/* Background decoration  */}
@@ -230,12 +232,13 @@ function Login() {
         </div>
 
 
-        <p className="mt-6 text-center text-xs text-slate-600">
-          © 2026 .Build with Love. All rights reserved.
-        </p>
+        
 
       </div>
+      
     </div>
+    <Footer/>
+    </>
   );
 }
 

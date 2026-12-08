@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import axios from "axios";
 
 function CreateAccount() {
     const [formData, setFormData] = useState({
@@ -34,7 +35,7 @@ function CreateAccount() {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         let newError = {};
@@ -42,8 +43,8 @@ function CreateAccount() {
         if (!formData.username) {
             newError.username = "Name is mandatory"
         }
-        else if(formData.username.length>20){
-            newError.username="Name should be less than 20 characters";
+        else if (formData.username.length > 20) {
+            newError.username = "Name should be less than 20 characters";
         }
 
         if (!formData.email) {
@@ -55,21 +56,39 @@ function CreateAccount() {
         if (!formData.password) {
             newError.password = "Password is required";
         }
-        else if (formData.password.length <= 8 && formData.password.length >= 16) {
+        else if (formData.password.length >= 8 && formData.password.length <= 16) {
             newError.password = "Password must be at least 8 characters";
         }
         else if (formData.password !== formData.confirmpass) {
-            newError.confirmpass= "Incorrect Password";
-        }
-
-        setErrors(newError);
-
-        if (Object.keys(newError).length > 0) {
-            return;
+            newError.confirmpass = "Incorrect Password";
         }
 
 
-        console.log("Login Successful", formData);
+
+
+        if (Object.keys(newError).length === 0) {
+            // try {
+                const message = await axios.post("http://localhost:8000/register", formData, {
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                }
+                );
+                
+
+
+                console.log(message.data);
+            // }
+            // catch (error) {
+            //     console.log(error, "Something went wrong");
+            // }
+        }
+
+
+
+
+
+
     };
 
     return (
@@ -133,7 +152,7 @@ function CreateAccount() {
                                         : "border-black/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
                                     }`}
                             />
-                           {errors.username &&(
+                            {errors.username && (
                                 <p className="mt-2 text-xs font-medium text-red-400">
                                     {errors.username}
                                 </p>
@@ -267,6 +286,7 @@ function CreateAccount() {
                         <button
                             type="submit"
                             className="w-full rounded-xl bg-gradient-to-r from-white-100 to-white-100 px-4 py-3.5 text-sm font-bold text-black shadow-lg shadow-blue-200/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-red-200 hover:to-purple-500 hover:shadow-green-500/30 active:translate-y-0"
+
                         >
                             Create Account
                         </button>
@@ -281,7 +301,7 @@ function CreateAccount() {
 
                     <p className="text-center text-sm text-slate-400">
                         Have an account?{" "}
-                        
+
                         <Link to="/Login" className="font-semibold text-indigo-400 transition-colors hover:text-indigo-300">Login/Signup </Link>
                     </p>
 
@@ -289,7 +309,7 @@ function CreateAccount() {
 
 
                 <p className="mt-6 text-center text-xs text-slate-600">
-                    © 2026 .Build with Love. All rights reserved.
+                    &copy; {new Date().getFullYear()} .Build with Love ❤️ by Abhinandan Shukla. All rights reserved.
                 </p>
 
             </div>

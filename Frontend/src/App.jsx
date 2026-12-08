@@ -2,22 +2,31 @@
 import React from 'react'
 import Login from './Components/Login'
 import Nav from './Components/Nav'
+import Report from './Components/Report';
+import Home from './Components/Home';
 import About from './Components/About';
 import CreateAccount from './Components/CreateAccount';
-import { BrowserRouter,Routes,Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 function App() {
   return (
-   
+
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<Nav/>}/>
-        <Route path='/Login' element={<Login/>}/>
-        <Route path='/CreateAccount' element={<CreateAccount/>}/>
+         
+        <Route path='/' element={<CreateAccount />} />
+        <Route path='/login' element={<Login />} />
+
+        {/* <Route element={<ProtectedRoute />}> */}
+
+          <Route path='/about' element={<About />} />
+
+          <Route path='/home' element={<Home />} />
+          <Route path='/report' element={<Report />} />
+        {/* </Route> */}
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
- 
