@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import axios from "axios";
+import Spinner from "./Spinner";
 
 function CreateAccount() {
     const [formData, setFormData] = useState({
@@ -10,6 +11,8 @@ function CreateAccount() {
         password: "",
         confirmpass: "",
     });
+
+    const [spinner, setSpinner]=useState(false);
 
 
 
@@ -38,6 +41,8 @@ function CreateAccount() {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+       setSpinner(true);
+
         let newError = {};
 
         if (!formData.username) {
@@ -56,32 +61,52 @@ function CreateAccount() {
         if (!formData.password) {
             newError.password = "Password is required";
         }
-        else if (formData.password.length >= 8 && formData.password.length <= 16) {
+        else if (formData.password.length< 8 && formData.password.length > 16) {
             newError.password = "Password must be at least 8 characters";
         }
         else if (formData.password !== formData.confirmpass) {
             newError.confirmpass = "Incorrect Password";
+        }
+        setErrors(newError);
+
+        if(Object.keys(newError).length>0){
+            return;
+        }
+
+        if(spinner){
+            return <Spinner/>
         }
 
 
 
 
         if (Object.keys(newError).length === 0) {
-            // try {
+            const data="";
+            try {
                 const message = await axios.post("http://localhost:8000/register", formData, {
                     headers: {
                         "Content-Type": "application/json"
                     }
                 }
                 );
+
+                // if(message.ok){
+                //     <Link to="/home"/>
+                // }
+                
                 
 
-
+                data=message.data;
                 console.log(message.data);
-            // }
-            // catch (error) {
-            //     console.log(error, "Something went wrong");
-            // }
+            }
+            catch (error) {
+                console.log(error, "Something went wrong");
+
+            }
+            finally{
+                setSpinner(false);
+                return <p>{data}</p>
+            }
         }
 
 

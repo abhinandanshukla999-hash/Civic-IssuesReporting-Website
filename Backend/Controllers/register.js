@@ -8,7 +8,7 @@ const register = async (req, res) => {
         if (!username || !email || !password) {
             return res.status(400).json({
                 message: "All fields required"
-            }); 
+            });
 
         }
 
@@ -19,7 +19,7 @@ const register = async (req, res) => {
             })
         }
         const hash = await bcrypt.hash(password, 10);
-        const userDB =await User.create({
+        const userDB = await User.create({
             name: username,
             password: hash,
             email: email
@@ -32,10 +32,10 @@ const register = async (req, res) => {
             )
         }
     }
-    catch(error){
-        console.log("Error occured",error);
+    catch (error) {
+        console.log("Error occured", error);
         return res.status(500).json({
-            message:"Internal server error"
+            message: "Internal server error"
         })
     }
 
@@ -50,24 +50,28 @@ const login = async (req, res) => {
             })
         }
 
-        const find =await User.findOne({ email });
-        if (!find) {
+        const user = await User.findOne({ email });
+        if (!user) {
             return res.status(404).json({ message: "Email not found" })
         }
 
-        const match = await bcrypt.compare(password, find.password);
+        const match = await bcrypt.compare(password, user.password);
+
+
         if (!match) {
             return res.status(400).json({
-                message: "Either one is wrong"
+                message: "Either one is wrong",
+
             })
         }
+        setTimeout(() => {
+            return res.status(200).json({
+                message: "Login Successfull",
+                name: user.name,
+                email: user.email
 
-        return res.status(200).json({
-            message: "Login Successfull",
-            name: find.name,
-            email: find.email,
-
-        })
+            })
+        }, 3000);
     }
     catch (error) {
         return res.status(500).json({
