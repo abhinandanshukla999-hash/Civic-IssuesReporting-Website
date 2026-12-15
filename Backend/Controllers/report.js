@@ -7,7 +7,7 @@ const report=async(req,res)=>{
 
         if(!username || !location || !landmark ||!problem ||!situation || !description){
             return res.status(400).json({
-                message:"Each field is mandatory"
+                message:"All fields are required"
             })
         }
 

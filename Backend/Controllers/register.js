@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt');
 
 const register = async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password, role } = req.body;
         if (!username || !email || !password) {
             return res.status(400).json({
                 message: "All fields required"
@@ -22,11 +22,15 @@ const register = async (req, res) => {
         const userDB = await User.create({
             name: username,
             password: hash,
-            email: email
+            email: email,
+            role: role,
         });
         if (userDB) {
             return res.status(201).json({
-                message: "Registration Successful"
+                message: "Registration Successful",
+                name: username,
+                password: hash,
+                email: email,
             }
 
             )
@@ -64,14 +68,14 @@ const login = async (req, res) => {
 
             })
         }
-        setTimeout(() => {
-            return res.status(200).json({
-                message: "Login Successfull",
-                name: user.name,
-                email: user.email
 
-            })
-        }, 3000);
+        return res.status(200).json({
+            message: "Login Successfull",
+            name: user.name,
+            email: user.email
+
+        })
+
     }
     catch (error) {
         return res.status(500).json({

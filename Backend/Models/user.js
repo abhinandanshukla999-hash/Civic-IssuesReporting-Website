@@ -19,10 +19,11 @@ const userSchema=new mongoose.Schema({
 
     },
     
-    // role:{
-    //     enum:["admin","citizen"],
-    //     required:false
-    // }
+    role:{
+        enum:["admin","citizen"],
+        type:String,
+        default:'citizen'
+    }
 },{timestamps:true});
 
 module.exports=mongoose.model("userSchema",userSchema);

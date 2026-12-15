@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Spinner from "./Spinner";
 
@@ -11,10 +11,11 @@ function CreateAccount() {
         password: "",
         confirmpass: "",
     });
+    const [ResData, setResData]=useState({});
 
     const [spinner, setSpinner]=useState(false);
 
-
+    const navigate=useNavigate();
 
     const [errors, setErrors] = useState({
         username: "",
@@ -74,14 +75,14 @@ function CreateAccount() {
         }
 
         if(spinner){
-            return <Spinner/>
+            navigate('/spinner');
         }
 
 
 
 
         if (Object.keys(newError).length === 0) {
-            const data="";
+            // const data={};
             try {
                 const message = await axios.post("http://localhost:8000/register", formData, {
                     headers: {
@@ -89,15 +90,9 @@ function CreateAccount() {
                     }
                 }
                 );
-
-                // if(message.ok){
-                //     <Link to="/home"/>
-                // }
                 
-                
-
-                data=message.data;
-                console.log(message.data);
+                setResData(message.data);
+                console.log(ResData);
             }
             catch (error) {
                 console.log(error, "Something went wrong");
@@ -105,7 +100,10 @@ function CreateAccount() {
             }
             finally{
                 setSpinner(false);
-                return <p>{data}</p>
+                navigate('/home',{
+                    state:ResData
+                });
+                
             }
         }
 
