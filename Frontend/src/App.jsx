@@ -6,6 +6,7 @@ import Nav from './Components/Nav'
 import Report from './Components/Report';
 import Home from './Components/Home';
 import About from './Components/About';
+import Error from './Components/Error'
 import CreateAccount from './Components/CreateAccount';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
@@ -25,6 +26,7 @@ function App() {
 
           <Route path='/home' element={<Home />} />
           <Route path='/report' element={<Report />} />
+          <Route path='*' element={<Error/>}/>
         {/* </Route> */}
       </Routes>
     </BrowserRouter>

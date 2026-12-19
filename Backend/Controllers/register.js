@@ -28,9 +28,10 @@ const register = async (req, res) => {
         if (userDB) {
             return res.status(201).json({
                 message: "Registration Successful",
-                name: username,
-                password: hash,
-                email: email,
+                user: {
+                    name: username,
+                    email: email
+                }
             }
 
             )
@@ -44,6 +45,8 @@ const register = async (req, res) => {
     }
 
 }
+
+
 const login = async (req, res) => {
     try {
         const { email, password } = req.body;

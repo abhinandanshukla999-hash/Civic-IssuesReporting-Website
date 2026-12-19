@@ -23,9 +23,12 @@ const complains=new mongoose.Schema({
     },
     description:{
         type:String,
-        required:true
+        required:true,
+        minLength:10,
+        maxLength:100
     },
     progress:{
+        type:String,
         enum:["pending","working","completed"],
         default:"pending"
     }
@@ -34,5 +37,7 @@ const complains=new mongoose.Schema({
 
 
 },{timestamps:true});
+
+module.exports=mongoose.model("Complains",complains);
 
  

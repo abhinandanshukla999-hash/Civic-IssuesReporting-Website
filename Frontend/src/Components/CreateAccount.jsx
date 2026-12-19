@@ -11,7 +11,7 @@ function CreateAccount() {
         password: "",
         confirmpass: "",
     });
-    const [ResData, setResData]=useState({});
+    const [user, setResData]=useState({});
 
     const [spinner, setSpinner]=useState(false);
 
@@ -90,9 +90,16 @@ function CreateAccount() {
                     }
                 }
                 );
-                
-                setResData(message.data);
-                console.log(ResData);
+                const res=message.data.user;
+                setResData(res);
+                console.log(res);
+                console.log(user);
+
+                if(message.status===201){
+                    navigate('/home',{
+                    state:{user:res}
+                });
+                }
             }
             catch (error) {
                 console.log(error, "Something went wrong");
@@ -100,9 +107,7 @@ function CreateAccount() {
             }
             finally{
                 setSpinner(false);
-                navigate('/home',{
-                    state:ResData
-                });
+                
                 
             }
         }
