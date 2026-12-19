@@ -66,7 +66,7 @@ function Login() {
 
     if (Object.keys(newError).length === 0) {
       if (loading) {
-        navigate("Spinner ")
+        navigate("/Spinner")
       }
       try {
         const response = await axios.post("http://localhost:8000/login", formData,
@@ -78,10 +78,10 @@ function Login() {
 
           }
         );
-        console.log(response.data)
+        const res=response.data.user;
 
         console.log("login successful");
-        navigate("/home")
+        navigate("/home",{state:{user:res}});
 
 
 

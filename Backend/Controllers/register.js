@@ -74,8 +74,8 @@ const login = async (req, res) => {
 
         return res.status(200).json({
             message: "Login Successfull",
-            name: user.name,
-            email: user.email
+            user:{name: user.name,
+            email: user.email}
 
         })
 

@@ -15,19 +15,15 @@ function App() {
 
     <BrowserRouter>
       <Routes>
-         
+
         <Route path='/' element={<CreateAccount />} />
         <Route path='/login' element={<Login />} />
-        <Route path='/Login/Spinner' element={<Spinner/>}/>
-
-        {/* <Route element={<ProtectedRoute />}> */}
-
-          <Route path='/about' element={<About />} />
-
-          <Route path='/home' element={<Home />} />
-          <Route path='/report' element={<Report />} />
-          <Route path='*' element={<Error/>}/>
-        {/* </Route> */}
+        <Route path='/Spinner' element={<Spinner />} />
+        <Route path='/about' element={<About />} />
+        <Route path='/home' element={<Home />} />
+        <Route path='/report' element={<Report />} />
+        <Route path='*' element={<Error />} />
+        
       </Routes>
     </BrowserRouter>
   );

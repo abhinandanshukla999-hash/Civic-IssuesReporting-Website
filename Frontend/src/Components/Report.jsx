@@ -3,22 +3,23 @@ import Footer from './Footer'
 import Nav from './Nav';
 import axios from "axios"
 import Spinner from './Spinner'
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
 function Report() {
+  const navigate = useNavigate();
 
   const [data, setData] = useState({
     username: "",
-
     location: "",
-    landmark: "", 
+    landmark: "",
     problem: "",
     situation: "",
     description: "",
     file: "",
   }
   );
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState({
     username: "",
@@ -63,24 +64,44 @@ function Report() {
     if (!data.landmark.trim() && !data.location.trim()) {
       newError.place = "Fields are required"
     }
-
-
-    try {
-      const response = await axios.post(
-        "http://localhost:8000/", data
-
-      );
-
-      console.log(response.data);
-
-    } catch (error) {
-      console.log(error);
+    setError(newError);
+    if (Object.keys(newError).length > 0) {
+      return;
     }
 
+    if (Object.keys(newError).length === 0) {
 
+      setLoading(true);
+      if (loading) {
+        navigate('/spinner')
+      }
+      let confirm=window.confirm("Are you sure want to send the complaint your concerning problem ?")
+      if(confirm){
+        sendData();
+      }
+      else{
+        alert("You have aborted your request.")
+      }
+      const sendData = async () => {
+        try {
 
-    setError(newError);
-    console.log(data);
+          const response = await axios.post(
+            "http://localhost:8000/report", data
+
+          );
+          const message = response.data;
+          alert(message.message)
+
+        }
+        catch (error) {
+          console.log(error);
+        }
+        finally {
+          setLoading(false);
+        }
+
+      }
+    }
   }
 
 
@@ -223,7 +244,7 @@ function Report() {
                 )}
               </div>
 
-              
+
 
               {/* Location */}
               <div>
@@ -353,7 +374,22 @@ function Report() {
                     {error.situation}
                   </p>
                 )}
+
               </div>
+
+              <label htmlFor="Description"
+                className="block text-sm font-semibold
+                text-slate-700 mb-2">Description</label>
+
+              <textarea
+                name='description'
+                id='description'
+                placeholder="Describe the problem"
+                value={data.description}
+                onChange={handleChange}
+                className='border border-slate-500 w-full rounded-md hover:border-blue-400 focus:ring-2 focus:ring-bue-500  '
+              />
+              
               <label className="
               flex flex-col items-center justify-center
                gap-3 p-8 border-2 border-dashed border-blue-400
@@ -388,18 +424,7 @@ function Report() {
                   onChange={handleChange}
                   value={data.file} />
               </label>
-              <label htmlFor="Description"
-              className="block text-sm font-semibold
-                text-slate-700 mb-2">Description</label>
-
-              <textarea
-              name='description' 
-              id='description'
-              placeholder="Describe the problem" 
-              value={data.description}
-              onChange={handleChange}
-              className='border border-slate-500 w-full rounded-md hover:border-blue-400 focus:ring-2 focus:ring-bue-500  '
-              /> 
+              
 
               {/* General Error */}
               {error.fields && (
