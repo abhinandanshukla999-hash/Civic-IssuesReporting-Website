@@ -45,6 +45,10 @@ function Report() {
 
     }))
   }
+  let count =0;
+  let mess={
+    message:"You have 0 new submitted reports"
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -77,11 +81,23 @@ function Report() {
       }
       let confirm=window.confirm("Are you sure want to send the complaint your concerning problem ?")
       if(confirm){
-        sendData();
+        if(count!==3){
+          sendData();
+          count++;
+          mess.message=`You have submitted ${count} reports.`
+        }
+        else{
+          window.alert("You can't submit more reports unless they will not be sorted !\n Thanks for having trust on us.")
+        }
+        
       }
       else{
         alert("You have aborted your request.")
       }
+      
+       
+
+
       const sendData = async () => {
         try {
 
@@ -108,7 +124,7 @@ function Report() {
 
   return (
 
-    <div className="relative min-h-screen overflow-hidden
+    <div className="relative min-h-screen overflow-hidden 
     bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
       <Nav />
 
@@ -116,10 +132,10 @@ function Report() {
       rounded-full bg-blue-300/30 blur-3xl pointer-events-none" />
 
       <div className="absolute top-[450px] -left-32 h-96 w-96
-      rounded-full bg-indigo-300/20 blur-3xl pointer-events-none" />
+      rounded-full bg-indigo-300/20 blur-3xl  " />
 
 
-      <header className="relative z-10 flex items-center
+      <header className="relative flex items-center
       justify-between px-5 md:px-12 py-5">
 
         <div className="bg-blue-900 text-white font-bold
@@ -180,6 +196,29 @@ function Report() {
         </div>
 
       </section>
+
+      {/* Card showing report status */}
+      {/* <div> */}
+
+        {/* <div className='rounded-full border-black text-center bg-cyan-100 m-45 justify-center mb-10 mt-0 overflow-hidden m-5 p-5'>
+          <span className='text-3xl text-blue-700  font-extrabold w-half text-center justify-center '>Everything is up to data</span>
+
+          <span className='overflow-hidden text-red-500 m-5 text-center justify-center font-extrabold p-5'>
+              {`${mess.message}`}
+          </span>
+        </div>
+      // </div> */}
+
+
+
+
+
+
+
+
+
+
+
 
       {/* Report Form */}
       <section className="relative z-10 max-w-3xl mx-auto
@@ -517,6 +556,26 @@ function Report() {
               Your feedback helps bring community
               concerns to the attention of the
               appropriate authorities.
+
+            </p>
+          </div>
+
+
+          <div className="bg-gradient-to-br from-blue-800
+          to-indigo-700 rounded-xl p-6 text-white
+          shadow-lg transition-transform duration-300
+          hover:-translate-y-1">
+
+            <div className="text-3xl mb-3">🎉</div>
+
+            <h3 className="font-bold text-lg">
+              Complaints
+            </h3>
+
+            <p className="text-indigo-100 text-sm mt-2
+            leading-relaxed">
+              {`${mess.message}`}
+              
             </p>
           </div>
 
