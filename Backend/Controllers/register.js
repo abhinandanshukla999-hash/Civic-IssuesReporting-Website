@@ -1,6 +1,11 @@
 const express = require('express');
 const User = require('../Models/user');
 const bcrypt = require('bcrypt');
+const {v4:uuidv4}=require('uuid');
+const {setMap,getMap}=require('../Services/auth')
+
+
+
 
 const register = async (req, res) => {
     try {
@@ -71,6 +76,13 @@ const login = async (req, res) => {
 
             })
         }
+        
+        const sessionId=uuidv4();
+        setMap(sessionId,user);
+        res.cookie("uId",sessionId);
+
+        console.log(sessionId)
+
 
         return res.status(200).json({
             message: "Login Successfull",

@@ -37,6 +37,33 @@ const report=async(req,res)=>{
         });
     }
 }
-module.exports=report;
+
+const requestState=async (req,res)=>{
+    try{
+        const email=req.body.email;
+        const emailValidate=await complains.findOne({email});
+
+        if(!emailValidate){
+            return res.status(403).json({
+                status:false,
+                message:"Login first before to verify your identity"
+            });
+        }
+
+        return res.status(200).json({
+            success:true,
+            state:emailValidate.body.progress
+        })
+
+
+    }
+    catch(error){
+        return res.status(500).json({
+            success:false,
+            message:"Internal server error"
+        })
+    }
+}
+module.exports={report,requestState};
 
  

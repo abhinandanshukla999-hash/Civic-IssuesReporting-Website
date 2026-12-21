@@ -12,6 +12,7 @@ function Report() {
   const [data, setData] = useState({
     username: "",
     location: "",
+    email:"",
     landmark: "",
     problem: "",
     situation: "",
@@ -45,15 +46,15 @@ function Report() {
 
     }))
   }
-  let count =0;
-  let mess={
-    message:"You have 0 new submitted reports"
+  let count = 0;
+  let mess = {
+    message: "You have 0 new submitted reports"
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     let newError = {};
-    if (!data.username || !data.description || !data.landmark || !data.problem || !data.location) {
+    if (!data.username || !data.description || !data.landmark || !data.problem || !data.location||!data.email) {
       newError.fields = "All fields are mandatory"
     }
 
@@ -79,25 +80,6 @@ function Report() {
       if (loading) {
         navigate('/spinner')
       }
-      let confirm=window.confirm("Are you sure want to send the complaint your concerning problem ?")
-      if(confirm){
-        if(count!==3){
-          sendData();
-          count++;
-          mess.message=`You have submitted ${count} reports.`
-        }
-        else{
-          window.alert("You can't submit more reports unless they will not be sorted !\n Thanks for having trust on us.")
-        }
-        
-      }
-      else{
-        alert("You have aborted your request.")
-      }
-      
-       
-
-
       const sendData = async () => {
         try {
 
@@ -114,9 +96,27 @@ function Report() {
         }
         finally {
           setLoading(false);
+          navigate('/report')
         }
 
       }
+
+      let confirm = window.confirm("Are you sure want to send the complaint your concerning problem ?")
+      if (confirm) {
+        if (count !== 3) {
+          sendData();
+          count++;
+          mess.message = `You have submitted ${count} reports.`
+        }
+        else {
+          window.alert("You can't submit more reports unless they will not be sorted !\n Thanks for having trust on us.")
+        }
+
+      }
+      else {
+        alert("You have aborted your request.")
+      }
+
     }
   }
 
@@ -200,7 +200,7 @@ function Report() {
       {/* Card showing report status */}
       {/* <div> */}
 
-        {/* <div className='rounded-full border-black text-center bg-cyan-100 m-45 justify-center mb-10 mt-0 overflow-hidden m-5 p-5'>
+      {/* <div className='rounded-full border-black text-center bg-cyan-100 m-45 justify-center mb-10 mt-0 overflow-hidden m-5 p-5'>
           <span className='text-3xl text-blue-700  font-extrabold w-half text-center justify-center '>Everything is up to data</span>
 
           <span className='overflow-hidden text-red-500 m-5 text-center justify-center font-extrabold p-5'>
@@ -208,17 +208,6 @@ function Report() {
           </span>
         </div>
       // </div> */}
-
-
-
-
-
-
-
-
-
-
-
 
       {/* Report Form */}
       <section className="relative z-10 max-w-3xl mx-auto
@@ -279,6 +268,35 @@ function Report() {
                 {error.username && (
                   <p className="text-red-500 text-sm mt-1">
                     {error.username}
+                  </p>
+                )}
+              </div>
+
+                {/* Email */}
+              <div>
+                <label htmlFor="username"
+                  className="block text-sm font-semibold
+                text-slate-700 mb-2">
+                  Email
+                </label>
+
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  placeholder="abc@gmail.com"
+                  onChange={handleChange}
+                  value={data.username}
+                  className="w-full border border-slate-300
+                bg-white rounded-lg px-4 py-3
+                outline-none transition-all duration-200
+                focus:border-blue-500 focus:ring-4
+                focus:ring-blue-100"
+                />
+
+                {error.email && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {error.email}
                   </p>
                 )}
               </div>
@@ -428,7 +446,7 @@ function Report() {
                 onChange={handleChange}
                 className='border border-slate-500 w-full rounded-md hover:border-blue-400 focus:ring-2 focus:ring-bue-500  '
               />
-              
+
               <label className="
               flex flex-col items-center justify-center
                gap-3 p-8 border-2 border-dashed border-blue-400
@@ -463,7 +481,7 @@ function Report() {
                   onChange={handleChange}
                   value={data.file} />
               </label>
-              
+
 
               {/* General Error */}
               {error.fields && (
@@ -575,7 +593,7 @@ function Report() {
             <p className="text-indigo-100 text-sm mt-2
             leading-relaxed">
               {`${mess.message}`}
-              
+
             </p>
           </div>
 
