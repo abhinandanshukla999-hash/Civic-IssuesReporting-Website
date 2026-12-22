@@ -1,17 +1,22 @@
 const express =require('express');
 const cors=require('cors');
 require('dotenv').config();
+const cookieParser=require('cookie-parser')
  
 const route=require('./Routes/route')
 const DB=require('./db')
-PORT=8000 ||process.env.PORT;
+const PORT=8000 ||process.env.PORT;
 
 
 const app= express();
 DB();
 
 // in middlewares
-app.use(cors());
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true
+}));
+app.use(cookieParser());
 app.use(express.urlencoded({extended:true}));
 app.use(express.json());
 

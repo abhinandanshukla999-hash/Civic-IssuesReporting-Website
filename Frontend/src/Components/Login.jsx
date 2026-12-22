@@ -73,15 +73,17 @@ function Login() {
 
           {
             headers: {
-              "Content-Type": "application/json"
-            }
+              "Content-Type": "application/json"        
+            },withCredentials: true
 
           }
+
+
         );
-        const res=response.data.user;
+        const res = response.data.user;
 
         console.log("login successful");
-        navigate("/home",{state:{user:res}});
+        navigate("/home", { state: { user: res } });
 
 
 

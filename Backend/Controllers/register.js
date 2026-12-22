@@ -81,8 +81,7 @@ const login = async (req, res) => {
         setMap(sessionId,user);
         res.cookie("uId",sessionId);
 
-        console.log(sessionId)
-
+        
 
         return res.status(200).json({
             message: "Login Successfull",

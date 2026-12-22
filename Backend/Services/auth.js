@@ -5,7 +5,7 @@ function setMap(id,user){
 }
 
 function getMap(id){
-    authMap.get(id);
+   return authMap.get(id);
 }
 
 module.exports={setMap,getMap};
