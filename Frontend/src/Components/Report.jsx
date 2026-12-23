@@ -47,9 +47,7 @@ function Report() {
     }))
   }
   let count = 0;
-  let mess = {
-    message: "You have 0 new submitted reports"
-  };
+  let mess = {};
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -258,6 +256,7 @@ function Report() {
                   placeholder="Enter your full name"
                   onChange={handleChange}
                   value={data.username}
+                  autoComplete='username'
                   className="w-full border border-slate-300
                 bg-white rounded-lg px-4 py-3
                 outline-none transition-all duration-200
@@ -286,7 +285,8 @@ function Report() {
                   id="email"
                   placeholder="abc@gmail.com"
                   onChange={handleChange}
-                  value={data.username}
+                  value={data.email}
+                  autoComplete='email'
                   className="w-full border border-slate-300
                 bg-white rounded-lg px-4 py-3
                 outline-none transition-all duration-200
@@ -592,7 +592,7 @@ function Report() {
 
             <p className="text-indigo-100 text-sm mt-2
             leading-relaxed">
-              {`${mess.message}`}
+              {`${mess.message ||"You have submitted 0 reports yet."}`}
 
             </p>
           </div>
