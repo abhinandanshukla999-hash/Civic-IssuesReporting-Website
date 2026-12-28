@@ -78,7 +78,7 @@ function Report() {
       if (loading) {
         navigate('/spinner')
       }
-      const sendData = async () => {
+      const sendData = async() => {
         try {
 
           const response = await axios.post(
