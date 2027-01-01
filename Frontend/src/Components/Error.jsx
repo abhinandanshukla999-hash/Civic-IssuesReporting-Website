@@ -2,7 +2,7 @@ import React from 'react'
 
 function Error() {
     return (
-        <div className='min-h-screen w-full'>
+        <div className='min-h-screen w-full mt-10'>
 
             <main className='w-full justify-center text-center ' >
 

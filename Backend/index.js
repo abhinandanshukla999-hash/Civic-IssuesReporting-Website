@@ -22,7 +22,12 @@ app.use(express.json());
 
 app.use('/',route);
 
- 
+app.use((req,res)=>{
+    return res.status(403).json({
+        success:false,
+        message:"No such route is present"
+    })
+}) 
 
 
 
